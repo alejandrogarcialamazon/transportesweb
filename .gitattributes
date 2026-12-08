@@ -1,0 +1,2 @@
+# Preserve the legacy DDL byte-for-byte, including its original CRLF line endings.
+fadmin/worker/mysql-staging.sql -text whitespace=cr-at-eol

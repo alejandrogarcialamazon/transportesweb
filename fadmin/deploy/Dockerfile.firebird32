@@ -1,0 +1,9 @@
+# ODS 10.1 from these Win32 files needs the 32-bit engine, even on a 64-bit host.
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+RUN dpkg --add-architecture i386 && apt-get update && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 libncurses5:i386 libtommath1:i386 ca-certificates gosu && rm -rf /var/lib/apt/lists/*
+ADD --checksum=sha256:f4b6e1abc858691816843f807faadee8e29446195c6ce7a4256d1ae42cea057d https://github.com/FirebirdSQL/firebird/releases/download/R2_5_9/FirebirdCS-2.5.9.27139-0.i686.tar.gz /tmp/firebird.tar.gz
+RUN mkdir /tmp/fb && tar -xzf /tmp/firebird.tar.gz -C /tmp/fb --strip-components=1 && tar -xzf /tmp/fb/buildroot.tar.gz -C / && rm -rf /tmp/fb /tmp/firebird.tar.gz && groupadd -g 84 firebird && useradd -u 84 -g 84 -d /opt/firebird firebird && chown -R 84:84 /opt/firebird
+ENV FIREBIRD=/opt/firebird LD_LIBRARY_PATH=/opt/firebird/lib
+COPY deploy/firebird32-entrypoint.sh /entrypoint.sh
+RUN chmod 755 /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]

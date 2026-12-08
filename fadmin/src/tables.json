@@ -1,0 +1,338 @@
+{
+  "ALICUOTAS_IVA": {
+    "pk": "ALICUOTA_IVA_ID",
+    "fields": [
+      "ALICUOTA_IVA_ID",
+      "PORCENTAJE"
+    ]
+  },
+  "AREAS": {
+    "pk": "AREA_ID",
+    "fields": [
+      "AREA_ID",
+      "NOMBRE"
+    ]
+  },
+  "CHOFERES": {
+    "pk": "CHOFER_ID",
+    "fields": [
+      "CHOFER_ID",
+      "NOMBRE",
+      "DNI",
+      "CELULAR",
+      "FECHA_NACIMIENTO",
+      "EMPLEADOR"
+    ]
+  },
+  "CLIENTES": {
+    "pk": "CLIENTE_ID",
+    "fields": [
+      "CLIENTE_ID",
+      "NOMBRE",
+      "DIRECCION",
+      "TELEFONOS",
+      "CUIT",
+      "DNI",
+      "TIPO",
+      "TIPO_CONTRIBUYENTE_ID",
+      "LOCALIDAD",
+      "CP",
+      "PROVINCIA_ID"
+    ]
+  },
+  "CLIENTES_CUENTAS": {
+    "pk": "CLIENTE_CUENTA_ID",
+    "fields": [
+      "CLIENTE_CUENTA_ID",
+      "NOMBRE",
+      "CLIENTE_ID",
+      "TARIFA_ID"
+    ]
+  },
+  "COMPROBANTES_NUMERACION": {
+    "pk": "COMPROBANTES_NUMERACION_ID",
+    "fields": [
+      "COMPROBANTES_NUMERACION_ID",
+      "EMPRESA_ID",
+      "TIPO_COMPROBANTE",
+      "PUNTO_DE_VENTA_ID",
+      "LETRA",
+      "NUMERO"
+    ]
+  },
+  "EMPRESAS": {
+    "pk": "EMPRESA_ID",
+    "fields": [
+      "EMPRESA_ID",
+      "NOMBRE",
+      "CUIT"
+    ]
+  },
+  "FACTURAS": {
+    "pk": "FACTURA_ID",
+    "fields": [
+      "FACTURA_ID",
+      "EMPRESA_ID",
+      "TIPO",
+      "NUMERO_PV",
+      "NUMERO",
+      "LETRA",
+      "FECHA_HORA",
+      "CLIENTE_CUENTA_ID",
+      "DISCRIMINA_IMPUESTOS",
+      "CALCULA_IMPUESTOS",
+      "NETO_GRAVADO",
+      "NETO_NO_GRAVADO",
+      "IVA",
+      "TOTAL",
+      "ANULADO",
+      "LEYENDA"
+    ]
+  },
+  "FACTURAS_ITEMS": {
+    "pk": "FACTURA_ITEM_ID",
+    "fields": [
+      "FACTURA_ITEM_ID",
+      "FACTURA_ID",
+      "ITEM_ID",
+      "DESCRIPCION",
+      "PRESTADOR_ID",
+      "IS_SERVICIO_ID",
+      "CANTIDAD",
+      "PRECIO",
+      "NETO_GRAVADO",
+      "NETO_NO_GRAVADO",
+      "BRUTO",
+      "NETO",
+      "ALICUOTA_IVA_ID",
+      "PORCENTAJE_IVA",
+      "IVA",
+      "TOTAL",
+      "PRN_DESCRIPCION",
+      "PRN_SUBTOTAL"
+    ]
+  },
+  "FACTURAS_IVA": {
+    "pk": "FACTURA_IVA_ID",
+    "fields": [
+      "FACTURA_IVA_ID",
+      "FACTURA_ID",
+      "ALICUOTA_IVA_ID",
+      "PORCENTAJE",
+      "NETO",
+      "IVA"
+    ]
+  },
+  "GASTOS": {
+    "pk": "GASTO_ID",
+    "fields": [
+      "GASTO_ID",
+      "DESCRIPCION",
+      "PRESTADOR_ID",
+      "IMPORTE",
+      "FECHA",
+      "NRO_SUCURSAL",
+      "NRO_COMPROBANTE",
+      "KILOMETRAJE",
+      "LIQUIDACION_ID"
+    ]
+  },
+  "INFORMES_SERVICIOS": {
+    "pk": "INFORME_SERVICIO_ID",
+    "fields": [
+      "INFORME_SERVICIO_ID",
+      "CLIENTE_CUENTA_ID",
+      "PEDIDO_POR",
+      "TELEFONOS",
+      "FECHA_HORA",
+      "PEDIDO_SERVICIO_ID",
+      "AREA_ID",
+      "PERIODO_APROXIMADO"
+    ]
+  },
+  "IS_SERVICIOS": {
+    "pk": "IS_SERVICIO_ID",
+    "fields": [
+      "IS_SERVICIO_ID",
+      "INFORME_SERVICIO_ID",
+      "PRESTADOR_ID",
+      "SERVICIO_ID",
+      "INICIO",
+      "FIN",
+      "TOTAL_HORAS",
+      "CANTIDAD_JORNADAS",
+      "PRECIO_JORNADA",
+      "HORAS_POR_JORNADA",
+      "CANTIDAD_KM",
+      "PRECIO_KM",
+      "CANTIDAD_HORAS_EXTRAS",
+      "PRECIO_HORA_EXTRA",
+      "CANTIDAD_HORAS",
+      "PRECIO_HORA",
+      "TOTAL",
+      "CANTIDAD",
+      "CANTIDAD_DIAS",
+      "PRECIO_CANTIDAD",
+      "NRO_SUCURSAL",
+      "NRO_COMPROBANTE",
+      "CONTADO",
+      "MINIMO_HORAS",
+      "CANT_BONI_KM",
+      "TOTAL_BONI_KM",
+      "TIPO_COMISION",
+      "COMISION",
+      "TOTAL_COMISION",
+      "FECHA",
+      "DESCRIPCION",
+      "PRESTADOR_A_COBRAR",
+      "PRESTADOR_COBRADO",
+      "IVA_PORCENTAJE",
+      "IVA",
+      "NOMBRE_TERCERO",
+      "LIQUIDACION_ID",
+      "CHOFER_ID",
+      "TOTAL_A_FACTURAR"
+    ]
+  },
+  "ITEMS": {
+    "pk": "ITEM_ID",
+    "fields": [
+      "ITEM_ID",
+      "NOMBRE",
+      "IS_SERVICIO",
+      "ALICUOTA_IVA_ID",
+      "PRESTADOR_ID"
+    ]
+  },
+  "LIQUIDACIONES": {
+    "pk": "LIQUIDACION_ID",
+    "fields": [
+      "LIQUIDACION_ID",
+      "PRESTADOR_ID",
+      "NOMBRE",
+      "FECHA",
+      "FECHA_DESDE",
+      "FECHA_HASTA",
+      "TOTAL"
+    ]
+  },
+  "PEDIDOS_SERVICIOS": {
+    "pk": "PEDIDO_SERVICIO_ID",
+    "fields": [
+      "PEDIDO_SERVICIO_ID",
+      "CLIENTE_CUENTA_ID",
+      "PEDIDO_POR",
+      "TELEFONOS",
+      "FECHA_HORA",
+      "PERIODO_APROXIMADO",
+      "DESCRIPCION",
+      "AREA_ID",
+      "CHOFER_ID",
+      "PRESTADOR_ID"
+    ]
+  },
+  "PRESTACIONES": {
+    "pk": "PRESTACION_ID",
+    "fields": [
+      "PRESTACION_ID",
+      "NOMBRE",
+      "TIPO"
+    ]
+  },
+  "PRESTADORES": {
+    "pk": "PRESTADOR_ID",
+    "fields": [
+      "PRESTADOR_ID",
+      "NOMBRE",
+      "TIPO_PRESTADOR",
+      "PRESTACION_ID",
+      "DIRECCION",
+      "TELEFONOS",
+      "DNI",
+      "CUIT",
+      "NRO_POLIZA_SP",
+      "EMPRESA_SP",
+      "FECHA_COBERTURA_SP",
+      "NRO_POLIZA_SV",
+      "EMPRESA_SV",
+      "FECHA_COBERTURA_SV",
+      "EMPRESA_RASTREO_SAT",
+      "NRO_POLIZA_SG",
+      "EMPRESA_SG",
+      "FECHA_COBERTURA_SG",
+      "PROPIO",
+      "COMISION",
+      "TIPO_COMISION",
+      "IVA_PORCENTAJE",
+      "RAZON_SOCIAL",
+      "ITEM_ID"
+    ]
+  },
+  "PROVINCIAS": {
+    "pk": "PROVINCIA_ID",
+    "fields": [
+      "PROVINCIA_ID",
+      "NOMBRE"
+    ]
+  },
+  "PUNTOS_DE_VENTA": {
+    "pk": "PUNTO_DE_VENTA_ID",
+    "fields": [
+      "PUNTO_DE_VENTA_ID",
+      "NUMERO",
+      "EMPRESA_ID"
+    ]
+  },
+  "REPORTES": {
+    "pk": "REPORTE_ID",
+    "fields": [
+      "REPORTE_ID",
+      "NOMBRE",
+      "DESCRIPCION",
+      "GRUPO_ID",
+      "REPORTE",
+      "SIS_GRUPO_ID"
+    ]
+  },
+  "SERVICIOS": {
+    "pk": "SERVICIO_ID",
+    "fields": [
+      "SERVICIO_ID",
+      "NOMBRE",
+      "TIPO_PRESTADOR",
+      "TIPO_SERVICIO_ID"
+    ]
+  },
+  "TARIFAS": {
+    "pk": "TARIFA_ID",
+    "fields": [
+      "TARIFA_ID",
+      "NOMBRE"
+    ]
+  },
+  "TARIFAS_PRECIOS": {
+    "pk": "TARIFA_PRECIO_ID",
+    "fields": [
+      "TARIFA_PRECIO_ID",
+      "PRESTACION_ID",
+      "PRECIO_HORA",
+      "PRECIO_KM",
+      "PRECIO_JORNADA",
+      "HORAS_POR_JORNADA",
+      "PRECIO_HORA_EXTRA",
+      "TARIFA_ID",
+      "PRECIO_DIA",
+      "MINIMO_HORAS"
+    ]
+  },
+  "TIPOS_CONTRIBUYENTES": {
+    "pk": "TIPO_CONTRIBUYENTE_ID",
+    "fields": [
+      "TIPO_CONTRIBUYENTE_ID",
+      "NOMBRE",
+      "DISCRIMINA_IMPUESTOS",
+      "CALCULA_IMPUESTOS",
+      "LETRA"
+    ]
+  }
+}

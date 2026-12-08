@@ -1,0 +1,3 @@
+firebirdsql==1.5.1
+mysql-connector-python==9.5.0
+passlib==1.7.4

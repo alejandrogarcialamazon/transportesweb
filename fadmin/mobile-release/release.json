@@ -1,0 +1,14 @@
+{
+  "version_codigo": 3,
+  "version_nombre": "0.2.0-piloto",
+  "paquete": "ar.com.transportesfraga.mobile",
+  "api_version": 1,
+  "sdk_minimo": 26,
+  "sdk_objetivo": 36,
+  "sha256": "aa3e14b216a07e487b9ea356803df003fc0031d74a1865db4742e3a57752e74a",
+  "firma_sha256": "e038e29c2ded129ebdf73e53f45825a96ae07cf6dd9a96f46db0dbfa2362064e",
+  "archivo": "aa3e14b216a07e487b9ea356803df003fc0031d74a1865db4742e3a57752e74a.apk",
+  "notas": "Comprobantes con hasta 5 fotos de cámara o galería, vista previa, borrador y cola cifrados, revisión y auditoría web. Sin cambios del histórico.",
+  "bytes": 37420,
+  "compilado_utc": "2026-12-05T21:18:09.528492+00:00"
+}

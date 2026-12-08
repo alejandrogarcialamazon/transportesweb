@@ -1,0 +1,16 @@
+GRANT INSERT,UPDATE ON fletes.usuarios TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.perfiles TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.grupos TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE,DELETE ON fletes.usuario_grupos TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE,DELETE ON fletes.grupo_perfiles TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE,DELETE ON fletes.perfil_permisos TO 'fletes_web'@'%';
+GRANT UPDATE ON fletes.seguridad_candado TO 'fletes_web'@'%';
+GRANT INSERT ON fletes.seguridad_auditoria TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_config TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_vinculos TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_dispositivos TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_sesiones TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_eventos TO 'fletes_web'@'%';
+GRANT INSERT,UPDATE ON fletes.movil_versiones TO 'fletes_web'@'%';
+GRANT INSERT ON fletes.movil_auditoria TO 'fletes_web'@'%';
+GRANT INSERT ON fletes.movil_comprobantes TO 'fletes_web'@'%';

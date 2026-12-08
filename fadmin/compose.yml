@@ -1,0 +1,113 @@
+name: fraga
+services:
+  mysql:
+    image: mysql:8.4@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+    restart: unless-stopped
+    command: ["--default-time-zone=+00:00"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: fletes
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:?}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?}
+    volumes:
+      - mysql:/var/lib/mysql
+      - ./migrations:/schema:ro
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/init-fraga.sh:ro
+    networks: [backend]
+    mem_limit: 1g
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h localhost --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+      args:
+        PHP_BASE: ${PHP_BASE:-php:8.4-apache}
+    image: fraga-web:entrega1
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_NAME: fletes
+      DB_USER: fletes_web
+      DB_PASSWORD: ${WEB_DB_PASSWORD:?}
+      COOKIE_SECURE: ${COOKIE_SECURE:-1}
+      BASE_PATH: /transportesfraga/admin/
+      UPLOAD_DIR: /work/uploads
+    volumes:
+      - uploads:/work/uploads
+      - sessions:/work/sessions
+    networks:
+      backend:
+      portal:
+        aliases: [fletes-web]
+    depends_on:
+      mysql: {condition: service_healthy}
+      permissions: {condition: service_completed_successfully}
+    mem_limit: 384m
+  permissions:
+    image: fraga-web:entrega1
+    user: root
+    entrypoint: [sh, -ec]
+    command: ['mkdir -p /work/uploads /work/tmp /work/sessions; chown 33:84 /work/uploads /work/tmp /work/sessions; chmod 700 /work/uploads /work/sessions; chmod 750 /work/tmp']
+    volumes:
+      - uploads:/work/uploads
+      - fbwork:/work/tmp
+      - sessions:/work/sessions
+    network_mode: none
+  firebird:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.firebird32
+    image: fraga-firebird32:2.5.9
+    restart: unless-stopped
+    environment:
+      ISC_PASSWORD: ${FLETES_FB_PASSWORD:?}
+    volumes:
+      - fbdata32:/firebird
+      - fbwork:/work/tmp
+    networks: [backend]
+    depends_on:
+      permissions: {condition: service_completed_successfully}
+    mem_limit: 256m
+    cpus: 0.5
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    image: fraga-worker:entrega1
+    restart: unless-stopped
+    network_mode: service:firebird
+    environment:
+      DB_HOST: mysql
+      DB_NAME: fletes
+      WORKER_DB_USER: fletes_worker
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?}
+      FLETES_FB_USER: SYSDBA
+      FLETES_FB_PASSWORD: ${FLETES_FB_PASSWORD:?}
+      TMPDIR: /work/tmp
+    volumes:
+      - uploads:/work/uploads
+      - fbwork:/work/tmp
+    depends_on:
+      mysql: {condition: service_healthy}
+      firebird: {condition: service_started}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 64
+networks:
+  backend:
+    internal: true
+  portal:
+    external: true
+    name: ${PREVIEW_NETWORK:-noz-preview-itenaccion_preview_internal}
+volumes:
+  mysql:
+  uploads:
+  sessions:
+  fbwork:
+  fbdata32:

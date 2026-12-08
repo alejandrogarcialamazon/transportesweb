@@ -164,3 +164,8 @@ Medir Core Web Vitals en el hosting final; no se atribuyen puntajes no medidos.
 ## Licencia
 
 Se conserva la licencia GPL-3.0 existente en el repositorio. Ver `LICENSE`.
+
+
+## Administración de fletes
+
+La aplicación interna PHP/MySQL está en [`fadmin/`](fadmin/README.md). Incluye importación Firebird, consulta y XLSX, usuarios/grupos/perfiles, temas Claro/Oscuro/Gema, API de choferes y comprobantes con imágenes. Código y fixtures sintéticas; sin credenciales, respaldos ni datos históricos del cliente.

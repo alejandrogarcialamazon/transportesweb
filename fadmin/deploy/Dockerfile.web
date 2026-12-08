@@ -1,0 +1,8 @@
+ARG PHP_BASE=php:8.4-apache
+FROM ${PHP_BASE}
+RUN if ! php -r 'exit(extension_loaded("pdo_mysql") && extension_loaded("zip") ? 0 : 1);'; then apt-get update && apt-get install -y --no-install-recommends libzip-dev && docker-php-ext-install pdo_mysql zip && rm -rf /var/lib/apt/lists/*; fi
+COPY . /var/www/fraga
+COPY deploy/apache.conf /etc/apache2/sites-enabled/000-default.conf
+COPY deploy/php.ini /usr/local/etc/php/conf.d/fraga.ini
+RUN mkdir -p /var/www/html/admin && chown www-data:www-data /var/www/html/admin
+WORKDIR /var/www/fraga

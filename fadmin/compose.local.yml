@@ -1,0 +1,5 @@
+# Acceso local de desarrollo, sólo por loopback. No usar para publicar por Internet.
+services:
+  web:
+    ports:
+      - "127.0.0.1:8088:80"

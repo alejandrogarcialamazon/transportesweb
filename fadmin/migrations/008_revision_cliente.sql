@@ -1,0 +1,1 @@
+ALTER TABLE usuarios ADD usuario VARCHAR(50) NULL UNIQUE, ADD acceso_hasta DATETIME(4) NULL;
