@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {fleet,gallery,company} from '../src/content.mjs';
+import {pages} from '../src/templates.mjs';
+const read=p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8');
+test('todas las rutas tienen contenido indexable y metadatos propios',async()=>{const titles=new Set();for(const [route]of pages){const html=await read(route+'index.html');assert.match(html,/<html lang="es-AR">/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.ok(html.includes(`rel="canonical" href="${company.domain}${route}"`));assert.match(html,/<meta property="og:image"/);titles.add(html.match(/<title>(.*?)<\/title>/)[1]);}assert.equal(titles.size,pages.length);});
+test('catálogo diferencia plataforma de carga y representa las ocho unidades',async()=>{const html=await read('flota/index.html');assert.equal(fleet.length,8);assert.ok(fleet.some(v=>v.platform===750&&v.load==='6.500 kg'));for(const v of fleet){assert.ok(html.includes(`id="${v.id}"`));assert.ok(html.includes(v.name));}});
+test('galería no expone nombres originales y tiene categorías reales',async()=>{const html=await read('galeria/index.html');assert.ok(gallery.length>=6);assert.doesNotMatch(html,/OLYMPUS|P9190|DSC_|cropped-/);for(const g of gallery)assert.ok(html.includes(g.alt));});
+test('formulario funciona sin endpoint y ofrece canales comerciales',async()=>{const config=JSON.parse(await read('site-config.json'));assert.equal(config.quoteEndpoint,'');assert.match(config.whatsapp,/^\d{10,15}$/);const html=await read('contacto/index.html');assert.match(html,/data-services="storage" hidden disabled/);assert.match(html,/<noscript>/);});
+test('colores principales conservan contraste AA',()=>{const rgb=h=>h.match(/\w\w/g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);const lum=h=>rgb(h).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);for(const [a,b]of [['11151c','f59e0b'],['ffffff','1e3a5f'],['526173','ffffff'],['c0c8d3','11151c']]){const la=lum(a),lb=lum(b);assert.ok((Math.max(la,lb)+.05)/(Math.min(la,lb)+.05)>=4.5);}});

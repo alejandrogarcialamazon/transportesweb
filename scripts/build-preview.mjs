@@ -1,0 +1,23 @@
+import {cp,mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base='/transportesfraga/';
+const out=root+'dist-preview';
+await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});await cp(root+'dist',out,{recursive:true});
+const prefix=value=>value.startsWith('/')&&!value.startsWith('//')?base+value.slice(1):value;
+async function adapt(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+entry.name;if(entry.isDirectory()){await adapt(path);continue;}if(!entry.name.endsWith('.html'))continue;
+ let html=await readFile(path,'utf8');
+ html=html.replace(/\b(href|src|srcset)="([^"]*)"/g,(_,key,value)=>`${key}="${key==='srcset'?value.split(',').map(item=>{const [url,...rest]=item.trim().split(/\s+/);return [prefix(url),...rest].join(' ');}).join(', '):prefix(value)}"`);
+ html=html.replace(/content="0;url=\//g,`content="0;url=${base}`);
+ html=html.replace('<head>','<head><meta name="robots" content="noindex, nofollow, noarchive">');
+ html=html.replace('<body>','<body><aside class="preview-banner" aria-label="Vista de revisión"><span>Lab Preview · Web corporativa</span><a href="/transportesfraga/admin/">Abrir administración de Fletes</a></aside>');
+ await writeFile(path,html);
+}}
+await adapt(out);
+let js=await readFile(out+'/app.js','utf8');js=js.replace("fetch('/site-config.json')",`fetch('${base}site-config.json')`);await writeFile(out+'/app.js',js);
+await writeFile(out+'/styles.css',(await readFile(out+'/styles.css','utf8'))+'\n.preview-banner{background:#1e3a5f;color:#fff;padding:10px 24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;line-height:1.5}.preview-banner a{color:#fff;text-decoration:underline;min-height:24px}.preview-banner a:hover{color:#fbbf24}\n');
+let ht=await readFile(out+'/.htaccess','utf8');ht=ht.replace('ErrorDocument 404 /404.html',`ErrorDocument 404 ${base}404.html`).replace(/(RewriteRule \S+ )\//g,`$1${base}`).replace('<IfModule mod_headers.c>','<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"');await writeFile(out+'/.htaccess',ht);
+const config=JSON.parse(await readFile(out+'/site-config.json','utf8'));config.quoteEndpoint='';await writeFile(out+'/site-config.json',JSON.stringify(config));
+await writeFile(out+'/robots.txt','User-agent: *\nDisallow: /\n');
+await rm(out+'/_redirects');await rm(out+'/_headers');
+console.log('Preview generado: dist-preview/ · '+base+' · sin indexación ni envío automático.');

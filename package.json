@@ -1,0 +1,17 @@
+{
+  "name": "transportes-fraga-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "dev": "node scripts/build.mjs && node server.mjs",
+    "test": "node scripts/build-preview.mjs && node --test tests/*.test.mjs",
+    "check": "node --check public/app.js && node --check server.mjs && node scripts/check.mjs",
+    "build:preview": "npm run build && node scripts/build-preview.mjs"
+  }
+}

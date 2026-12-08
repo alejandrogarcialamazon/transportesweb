@@ -1,0 +1,19 @@
+# Incluir dentro del bloque server HTTPS existente.
+root /var/www/transportes-fraga;
+index index.html;
+error_page 404 /404.html;
+location = /sample-page { return 301 /nosotros/; }
+location = /sample-page/ { return 301 /nosotros/; }
+location = /vehiculos { return 301 /flota/; }
+location = /vehiculos/ { return 301 /flota/; }
+location = /nuestras-imagenes/ { return 301 /galeria/; }
+location = /nuestras-imagenes.html { return 301 /galeria/; }
+location = /logistica-distribucion.html { return 301 /logistica-distribucion/; }
+location / { try_files $uri $uri/ =404; }
+location ~ /\. { deny all; }
+location ~* \.(webp)$ { expires 30d; }
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header X-Frame-Options DENY always;
+# Para backend Node, usar proxy_pass hacia el proceso en un bloque location /.
+# No publicar un QUOTE_ENDPOINT si el backend no está disponible en ese origen.

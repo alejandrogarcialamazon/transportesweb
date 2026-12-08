@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,stat} from 'node:fs/promises';
+import {pages} from '../src/templates.mjs';
+const root=new URL('../dist-preview/',import.meta.url);
+test('preview conserva todos los enlaces y recursos dentro del prefijo del proyecto',async()=>{for(const [route]of pages){const html=await readFile(new URL('.'+route+'index.html',root),'utf8');for(const m of html.matchAll(/\b(?:href|src|srcset)="([^"]*)"/g)){for(const part of m[1].split(',')){const url=part.trim().split(/\s+/)[0];if(!url.startsWith('/'))continue;assert.ok(url.startsWith('/transportesfraga/'),route+': '+url);if(url.startsWith('/transportesfraga/admin/'))continue;let local=url.split(/[?#]/)[0].slice('/transportesfraga/'.length);if(local===''||local.endsWith('/'))local+='index.html';await stat(new URL(local,root));}}}});
+test('preview desactiva indexación y envío directo sin alterar el build productivo',async()=>{const html=await readFile(new URL('index.html',root),'utf8');assert.match(html,/noindex, nofollow, noarchive/);assert.match(html,/Abrir administración de Fletes/);const prod=await readFile(new URL('../dist/index.html',root),'utf8');assert.doesNotMatch(prod,/Lab Preview/);assert.match(prod,/href="\/styles.css"/);assert.equal(JSON.parse(await readFile(new URL('site-config.json',root),'utf8')).quoteEndpoint,'');});
+test('JavaScript y reglas Apache usan la base pública correcta',async()=>{assert.match(await readFile(new URL('app.js',root),'utf8'),/fetch\('\/transportesfraga\/site-config.json'\)/);const ht=await readFile(new URL('.htaccess',root),'utf8');assert.match(ht,/ErrorDocument 404 \/transportesfraga\/404.html/);assert.match(ht,/vehiculos\/\?\$ \/transportesfraga\/flota\//);});

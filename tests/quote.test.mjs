@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateQuote} from '../src/quote.mjs';
+const base={nombre:'Ana',email:'ana@example.com',telefono:'1123456789',consentimiento:'aceptado',servicio:'logistica',origen:'CABA',destino:'Rosario',carga:'500 kg'};
+test('acepta una consulta logística completa y elimina campos de otro servicio',()=>{const result=validateQuote({...base,espacio:'20 m³',extra:'omitido'});assert.equal(result.ok,true);assert.equal(result.data.espacio,undefined);assert.equal(result.data.extra,undefined);});
+test('storage requiere volumen y plazo, sin origen y destino',()=>{assert.equal(validateQuote({...base,servicio:'storage'}).ok,false);assert.equal(validateQuote({...base,servicio:'storage',espacio:'10 m³',plazo:'30 días'}).ok,true);});
+test('urgencia requiere datos audiovisuales y llamado válido',()=>{assert.equal(validateQuote({...base,servicio:'urgencia',equipos:'Cámaras',llamado:'no-fecha'}).ok,false);assert.equal(validateQuote({...base,servicio:'urgencia',equipos:'Cámaras',llamado:'2026-12-10T08:00'}).ok,true);});
+test('rechaza consentimiento ausente y campos vacíos',()=>{assert.equal(validateQuote({...base,consentimiento:''}).ok,false);assert.equal(validateQuote({...base,origen:'   '}).ok,false);});
+test('rechaza correo, teléfono, objetos y payload excesivo',()=>{for(const patch of [{email:'sin-arroba'},{telefono:'abc'},{nombre:{}},{mensaje:'a'.repeat(3001)}])assert.equal(validateQuote({...base,...patch}).ok,false);});
+test('rechaza honeypot y servicios heredados de Object',()=>{assert.equal(validateQuote({...base,website:'spam'}).ok,false);assert.equal(validateQuote({...base,servicio:'toString'}).ok,false);assert.equal(validateQuote(null).ok,false);});
